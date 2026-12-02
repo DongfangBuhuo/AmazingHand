@@ -1,0 +1,50 @@
+# =============================================================
+#  STM32 / Keil MDK (µVision) / STM32CubeMX 工程 .gitignore
+#  适用仓库根目录：D:\keil STM32\CAN
+#  说明：编译产物、调试器日志、用户 GUI 配置不入库；
+#        源码、库、.uvprojx/.uvoptx、RTE、DebugConfig 等入库。
+# =============================================================
+
+# ---------- Keil MDK 编译输出 ----------
+# 每个 target 的 Objects/Listings 输出目录（本工程为 MDK-ARM/CAN/）
+MDK-ARM/CAN/
+MDK-ARM/*/Objects/
+MDK-ARM/*/Listings/
+# 中间文件与链接产物（按扩展名兜底，防止换了 target 名后漏掉）
+*.o
+*.obj
+*.d
+*.dep
+*.crf
+*.axf
+*.elf
+*.hex
+*.bin
+*.sct
+*.map
+*.lnp
+*.lst
+*.htm
+*.build_log.htm
+*.iex
+*.plg
+*.tra
+# 编译/链接日志
+build_log*.txt
+# Keil 自动生成的备份
+*.bak
+
+# ---------- Keil 用户级配置 ----------
+# 窗口布局等个人 GUI 设置（.uvguix.<用户名>）
+*.uvguix
+*.uvguix.*
+# J-Link 运行日志
+JLinkLog.txt
+
+# ---------- 操作系统 / 编辑器杂项 ----------
+Thumbs.db
+ehthumbs.db
+desktop.ini
+.DS_Store
+*~
+*.swp
