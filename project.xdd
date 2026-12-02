@@ -15,7 +15,7 @@
         <ProfileTechnology>CANopen</ProfileTechnology>
       </ISO15745Reference>
     </ProfileHeader>
-    <ProfileBody xmlns:q1="http://www.canopen.org/xml/1.1" xsi:type="q1:ProfileBody_Device_CANopen" formatName="CANopen" formatVersion="1.0" fileName="project.xdd" fileCreator="" fileCreationDate="2026-12-01" fileCreationTime="14:25:42.0000000+08:00" fileModifiedBy="" fileModificationDate="2026-12-01" fileModificationTime="17:19:03.3858707+08:00" fileVersion="1" supportedLanguages="en" xmlns="">
+    <ProfileBody xmlns:q1="http://www.canopen.org/xml/1.1" xsi:type="q1:ProfileBody_Device_CANopen" formatName="CANopen" formatVersion="1.0" fileName="project.xdd" fileCreator="" fileCreationDate="2026-12-01" fileCreationTime="14:25:42.0000000+08:00" fileModifiedBy="" fileModificationDate="2026-12-02" fileModificationTime="10:04:26.7172987+08:00" fileVersion="1" supportedLanguages="en" xmlns="">
       <q1:DeviceIdentity>
         <q1:vendorName></q1:vendorName>
         <q1:vendorID></q1:vendorID>
@@ -1440,12 +1440,12 @@ The life time factor multiplied with the guard time gives the life time for the 
           <q1:parameter uniqueID="UID_SUB_160100" access="readWrite">
             <label lang="en">PDO 中已映射的应用对象数量</label>
             <USINT />
-            <q1:defaultValue value="0" />
+            <q1:defaultValue value="1" />
           </q1:parameter>
           <q1:parameter uniqueID="UID_SUB_160101" access="readWrite">
             <label lang="en">Application object 1</label>
             <UDINT />
-            <q1:defaultValue value="0x00000000" />
+            <q1:defaultValue value="0x20100008" />
           </q1:parameter>
           <q1:parameter uniqueID="UID_SUB_160102" access="readWrite">
             <label lang="en">Application object 2</label>
@@ -2104,9 +2104,10 @@ The life time factor multiplied with the guard time gives the life time for the 
             <INT />
             <q1:defaultValue value="0" />
           </q1:parameter>
-          <q1:parameter uniqueID="UID_OBJ_2010" access="readWrite">
-            <description lang="en">0 = 待机/空闲，1 = 手势控制，2 = 抓取模式，3 = 调试模式</description>
-            <UDINT />
+          <q1:parameter uniqueID="UID_OBJ_2010" access="readWriteOutput">
+            <description lang="en">用于切换控制模式
+0 = 待机/空闲，1 = 手势控制，2 = 抓取模式，3 = 调试模式</description>
+            <USINT />
             <q1:defaultValue value="0" />
           </q1:parameter>
         </q1:parameterList>
@@ -2126,7 +2127,7 @@ The life time factor multiplied with the guard time gives the life time for the 
         <ProfileTechnology>CANopen</ProfileTechnology>
       </ISO15745Reference>
     </ProfileHeader>
-    <ProfileBody xmlns:q2="http://www.canopen.org/xml/1.1" xsi:type="q2:ProfileBody_CommunicationNetwork_CANopen" formatName="CANopen" formatVersion="1.0" fileName="project.xdd" fileCreator="" fileCreationDate="2026-12-01" fileCreationTime="14:25:42.0000000+08:00" fileModificationDate="2026-12-01" fileModificationTime="17:19:03.3858707+08:00" fileVersion="1" supportedLanguages="en" xmlns="">
+    <ProfileBody xmlns:q2="http://www.canopen.org/xml/1.1" xsi:type="q2:ProfileBody_CommunicationNetwork_CANopen" formatName="CANopen" formatVersion="1.0" fileName="project.xdd" fileCreator="" fileCreationDate="2026-12-01" fileCreationTime="14:25:42.0000000+08:00" fileModificationDate="2026-12-02" fileModificationTime="10:04:26.7172987+08:00" fileVersion="1" supportedLanguages="en" xmlns="">
       <ApplicationLayers>
         <q2:CANopenObjectList>
           <CANopenObject index="1000" name="Device type" objectType="7" PDOmapping="no" uniqueIDRef="UID_OBJ_1000" />
@@ -2424,7 +2425,7 @@ The life time factor multiplied with the guard time gives the life time for the 
             <CANopenSubObject subIndex="01" name="当前角度" objectType="7" PDOmapping="TPDO" uniqueIDRef="UID_SUB_200401" />
             <CANopenSubObject subIndex="02" name="目标角度" objectType="7" PDOmapping="RPDO" uniqueIDRef="UID_SUB_200402" />
           </CANopenObject>
-          <CANopenObject index="2010" name="Mode" objectType="7" PDOmapping="no" uniqueIDRef="UID_OBJ_2010" />
+          <CANopenObject index="2010" name="Mode" objectType="7" PDOmapping="RPDO" uniqueIDRef="UID_OBJ_2010" />
         </q2:CANopenObjectList>
         <dummyUsage>
           <dummy entry="Dummy0001=0" />
