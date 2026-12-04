@@ -1,0 +1,6 @@
+mediapipe==0.10.32
+numpy==2.5.5
+opencv-contrib-python==5.1.0.95
+Pillow==13.0.0
+PySide6-Essentials==6.10.2
+python-can==4.6.1
